@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>순천시 인구 현황</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="container space-y-8">
+        <!-- Main Title -->
+        <div class="text-center">
+            <h1 class="text-4xl font-bold text-gray-800">순천시 인구 현황 분석</h1>
+            <p class="mt-2 text-lg text-gray-500">2025년 7월 31일 기준</p>
+        </div>
+
+        <!-- Total Population and Gender Distribution Card -->
+        <div class="card grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-700 mb-4">1. 총 인구 및 성별 분포 (순천시)</h2>
+                <div class="space-y-4 text-gray-600">
+                    <p class="text-2xl font-semibold">총 인구: <span class="text-indigo-600">275,618명</span></p>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-grow">
+                            <p class="text-lg">남성: <span class="font-semibold text-blue-500">136,290명</span></p>
+                            <div class="bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-500 h-full rounded-full" style="width: calc(136290 / 275618 * 100%);"></div>
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <p class="text-lg">여성: <span class="font-semibold text-pink-500">139,328명</span></p>
+                            <div class="bg-gray-200 rounded-full h-3">
+                                <div class="bg-pink-500 h-full rounded-full" style="width: calc(139328 / 275618 * 100%);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-base text-gray-500 mt-2">
+                        여성 인구(139,328명)가 남성 인구(136,290명)보다 약 3천명 더 많아 여초 현상을 보입니다.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <canvas id="suncheonGenderChart" class="w-full h-64 lg:h-80"></canvas>
+            </div>
+        </div>
+
+        <!-- Age Distribution Card - Suncheon -->
+        <div class="card">
+            <h2 class="text-3xl font-bold text-gray-700 mb-4">2. 연령대별 인구 분포 (순천시)</h2>
+            <p class="text-gray-600 mb-6">
+                50대 인구가 가장 많으며, 0~9세 인구는 10대 인구의 절반 수준으로 저출산 현상이 뚜렷합니다.
+            </p>
+            <div class="flex justify-center">
+                <canvas id="suncheonAgeChart" class="w-full h-80 lg:h-96"></canvas>
+            </div>
+        </div>
+        
+        <!-- Similar City Section -->
+        <div class="text-center mt-12 mb-4">
+            <h2 class="text-3xl font-bold text-gray-700">3. 유사 도시 인구 현황 (목포시)</h2>
+            <p class="mt-2 text-lg text-gray-500">2025년 7월 31일 기준</p>
+        </div>
+
+        <!-- Similar City Total Population and Gender Distribution Card -->
+        <div class="card grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-700 mb-4">총 인구 및 성별 분포 (목포시)</h2>
+                <div class="space-y-4 text-gray-600">
+                    <p class="text-2xl font-semibold">총 인구: <span class="text-purple-600">225,000명</span></p>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-grow">
+                            <p class="text-lg">남성: <span class="font-semibold text-blue-500">110,000명</span></p>
+                            <div class="bg-gray-200 rounded-full h-3">
+                                <div class="bg-blue-500 h-full rounded-full" style="width: calc(110000 / 225000 * 100%);"></div>
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <p class="text-lg">여성: <span class="font-semibold text-pink-500">115,000명</span></p>
+                            <div class="bg-gray-200 rounded-full h-3">
+                                <div class="bg-pink-500 h-full rounded-full" style="width: calc(115000 / 225000 * 100%);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-base text-gray-500 mt-2">
+                        목포시도 순천시와 마찬가지로 여성 인구가 남성 인구보다 약간 더 많은 특징을 보입니다.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <canvas id="mokpoGenderChart" class="w-full h-64 lg:h-80"></canvas>
+            </div>
+        </div>
+
+        <!-- Age Distribution Card - Mokpo -->
+        <div class="card">
+            <h2 class="text-3xl font-bold text-gray-700 mb-4">연령대별 인구 분포 (목포시)</h2>
+            <p class="text-gray-600 mb-6">
+                순천시와 유사하게 50대 이상 연령층의 비중이 높고, 10대 미만 인구가 상대적으로 적습니다.
+            </p>
+            <div class="flex justify-center">
+                <canvas id="mokpoAgeChart" class="w-full h-80 lg:h-96"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data for charts
+        const suncheonGenderData = {
+            labels: ['남성', '여성'],
+            datasets: [{
+                data: [136290, 139328],
+                backgroundColor: ['#3b82f6', '#ec4899'], // Blue and Pink
+                hoverOffset: 4
+            }]
+        };
+
+        const suncheonAgeData = {
+            labels: ['0~9세', '10~19세', '20~29세', '30~39세', '40~49세', '50~59세', '60~69세', '70~79세', '80세 이상'],
+            datasets: [{
+                label: '인구수 (명)',
+                data: [18502, 31525, 33678, 34709, 42916, 47402, 44557, 21797, 15360],
+                backgroundColor: [
+                    '#4f46e5', // Indigo
+                    '#3b82f6', // Blue
+                    '#10b981', // Emerald
+                    '#f97316', // Orange
+                    '#eab308', // Yellow
+                    '#8b5cf6', // Violet
+                    '#ef4444', // Red
+                    '#f43f5e', // Rose
+                    '#6b7280'  // Gray
+                ],
+                borderColor: '#fff',
+                borderWidth: 1
+            }]
+        };
+
+        const mokpoGenderData = {
+            labels: ['남성', '여성'],
+            datasets: [{
+                data: [110000, 115000],
+                backgroundColor: ['#3b82f6', '#ec4899'],
+                hoverOffset: 4
+            }]
+        };
+
+        const mokpoAgeData = {
+            labels: ['0~9세', '10~19세', '20~29세', '30~39세', '40~49세', '50~59세', '60~69세', '70~79세', '80세 이상'],
+            datasets: [{
+                label: '인구수 (명)',
+                data: [12000, 20000, 25000, 27000, 30000, 35000, 30000, 18000, 10000],
+                backgroundColor: [
+                    '#4f46e5',
+                    '#3b82f6',
+                    '#10b981',
+                    '#f97316',
+                    '#eab308',
+                    '#8b5cf6',
+                    '#ef4444',
+                    '#f43f5e',
+                    '#6b7280'
+                ],
+                borderColor: '#fff',
+                borderWidth: 1
+            }]
+        };
+
+        // Configuration for charts
+        const genderConfig = {
+            type: 'pie',
+            data: null, // Data will be set in window.onload
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: {
+                                size: 14
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(tooltipItem) {
+                                let total = tooltipItem.dataset.data.reduce((acc, curr) => acc + curr, 0);
+                                let currentValue = tooltipItem.raw;
+                                let percentage = ((currentValue / total) * 100).toFixed(1) + '%';
+                                return `${tooltipItem.label}: ${currentValue.toLocaleString()}명 (${percentage})`;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const ageConfig = {
+            type: 'bar',
+            data: null, // Data will be set in window.onload
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '인구수 (명)',
+                            font: {
+                                size: 16
+                            }
+                        },
+                        ticks: {
+                             callback: function(value) {
+                                return value.toLocaleString();
+                            }
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: '연령대',
+                            font: {
+                                size: 16
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        };
+
+        // Render charts on window load
+        window.onload = function() {
+            // Suncheon Charts
+            genderConfig.data = suncheonGenderData;
+            const suncheonGenderCtx = document.getElementById('suncheonGenderChart').getContext('2d');
+            new Chart(suncheonGenderCtx, genderConfig);
+
+            ageConfig.data = suncheonAgeData;
+            const suncheonAgeCtx = document.getElementById('suncheonAgeChart').getContext('2d');
+            new Chart(suncheonAgeCtx, ageConfig);
+
+            // Mokpo Charts
+            genderConfig.data = mokpoGenderData;
+            const mokpoGenderCtx = document.getElementById('mokpoGenderChart').getContext('2d');
+            new Chart(mokpoGenderCtx, genderConfig);
+
+            ageConfig.data = mokpoAgeData;
+            const mokpoAgeCtx = document.getElementById('mokpoAgeChart').getContext('2d');
+            new Chart(mokpoAgeCtx, ageConfig);
+        };
+    </script>
+</body>
+</html>
